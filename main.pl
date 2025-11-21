@@ -5,9 +5,9 @@ use strict;
 use DDP;
 use Scalar::Util qw(weaken);
 use lib::abs 'lib';
-use Messanger;
+use Messenger;
 
-my $cl = Messanger->new();
+my $cl = Messenger->new();
 
 $cl->add_user("a");
 $cl->add_user("b");
@@ -36,4 +36,4 @@ $usr1->remove_user($chat1->id, $usr3->id);
 
 my $raw_state = $cl->serialize;
 
-my $messanger_2 = Messanger->new($raw_state);
+my $messenger_2 = Messenger->new($raw_state);

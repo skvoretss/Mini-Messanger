@@ -1,4 +1,4 @@
-package Messanger;
+package Messenger;
 
 use warnings;
 use strict;
@@ -29,7 +29,7 @@ sub BUILD {
 
     my $ref_self = $self;
     weaken($ref_self);
-    Base->messanger($ref_self);
+    Base->messenger($ref_self);
 
     if (my $raw_state = delete $self->{_raw_state}) {
         my $raw_users = $raw_state->{users};

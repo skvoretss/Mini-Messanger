@@ -24,7 +24,7 @@ sub deserialize {
 
     return $class->new(
         id   => $state->{id},
-        user => $class->messanger->get_user($state->{user}),
+        user => $class->messenger->get_user($state->{user}),
         text => $state->{text},
     );
 }

@@ -4,7 +4,7 @@ use strict;
 use Moo;
 
 use CAIXS {
-    class => [qw(messanger)],
+    class => [qw(messenger)],
 };
 
 1;

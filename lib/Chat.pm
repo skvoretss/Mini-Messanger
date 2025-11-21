@@ -26,12 +26,12 @@ sub serialize {
 sub deserialize {
     my ($class, $state) = @_;
 
-    my $messanger = $class->messanger;
+    my $messenger = $class->messenger;
 
     return $class->new(
         id            => $state->{id},
         admins        => {map { $_ => undef } @{$state->{admins}}},
-        participants  => {map { $_->{id} => $messanger->get_user($_->{id}) } @{$state->{participants}}},
+        participants  => {map { $_->{id} => $messenger->get_user($_->{id}) } @{$state->{participants}}},
         messages      => [map { Message->deserialize($_) } @{$state->{messages}}],
     );
 }
@@ -41,7 +41,7 @@ sub add_user {
 
     die __PACKAGE__ . ": field candidate required" unless defined $candidate;
 
-    $self->participants->{$candidate} = $self->messanger->get_user($candidate);
+    $self->participants->{$candidate} = $self->messenger->get_user($candidate);
 
     return 1;
 }
