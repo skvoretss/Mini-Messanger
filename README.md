@@ -1,6 +1,6 @@
 ## Desciption
 
-Mini implementation of logic of messangers.
+Mini implementation of logic of messengers.
 
 ## Frameworks
 - CAIXS and Moo to mimic OOP;
